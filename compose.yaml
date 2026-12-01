@@ -1,0 +1,20 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: insight
+      POSTGRES_USER: insight_admin
+      POSTGRES_PASSWORD: insight_local_admin
+    ports:
+      - '127.0.0.1:5432:5432'
+    volumes:
+      - insight_data:/var/lib/postgresql/data
+      - ./sql/demo.sql:/docker-entrypoint-initdb.d/01-demo.sql:ro
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U insight_admin -d insight']
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  insight_data:
